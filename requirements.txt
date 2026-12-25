@@ -1,0 +1,12 @@
+# Streamlit Community Cloud installs with pip from this file, not with uv, so
+# the torch source pinned in pyproject.toml's [tool.uv.sources] does not apply
+# here. Without the index below pip takes torch from PyPI, whose Linux wheel
+# bundles about 3.5 GB of CUDA libraries that Community Cloud has no GPU to use
+# and no room to hold. The CPU wheel is 187 MB.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+
+# Installs this repository as a package so `from wiseowl import ...` resolves.
+# Remaining dependencies come from pyproject.toml; the pin above already
+# satisfies its torch>=2.14.1,<2.15 requirement.
+.

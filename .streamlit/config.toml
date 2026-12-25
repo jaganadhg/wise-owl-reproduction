@@ -1,0 +1,8 @@
+[server]
+# Gene Ontology is 124 MB and FoodON 39 MB, so the 200 MB default would reject
+# the largest benchmark artifact. Raised with room to spare; an upload still
+# has to fit in the container's memory to be scored.
+maxUploadSize = 400
+
+[theme]
+base = "light"
