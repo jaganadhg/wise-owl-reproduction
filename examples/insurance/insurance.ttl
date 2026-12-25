@@ -1,0 +1,313 @@
+@prefix :        <http://example.org/insurance#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://example.org/insurance>
+    a owl:Ontology ;
+    owl:versionIRI <http://example.org/insurance/1.0.0> ;
+    dcterms:title "Synthetic Insurance Domain Ontology"@en ;
+    dcterms:description "A small, deliberately imperfect insurance ontology used to demonstrate the WiseOWL metrics. Some entities are documented well, some poorly, and some not at all."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Not a real insurance ontology. Do not use for underwriting."@en .
+
+#################################################################
+#    Object properties
+#################################################################
+
+:hasPolicyholder a owl:ObjectProperty ;
+    rdfs:label "has policyholder"@en ;
+    skos:definition "Relates an insurance policy to the legal person who holds it and is named on the contract."@en ;
+    rdfs:domain :Policy ; rdfs:range :Policyholder .
+
+:coversRisk a owl:ObjectProperty ;
+    rdfs:label "covers risk"@en ;
+    skos:definition "Relates an insurance policy to a risk whose financial consequences the policy agrees to indemnify."@en ;
+    rdfs:domain :Policy ; rdfs:range :Risk .
+
+:insuresAsset a owl:ObjectProperty ;
+    rdfs:label "insures asset"@en ;
+    skos:definition "Relates a policy to the asset whose loss or damage it covers."@en ;
+    rdfs:domain :Policy ; rdfs:range :InsuredAsset .
+
+:hasClaim a owl:ObjectProperty ;
+    rdfs:label "has claim"@en ;
+    skos:definition "Relates a policy to a claim submitted against it."@en .
+
+:assessedBy a owl:ObjectProperty ;
+    rdfs:label "assessed by"@en ;
+    skos:definition "Relates a claim to the adjuster who evaluates its validity and value."@en .
+
+:underwrittenBy a owl:ObjectProperty ;
+    rdfs:label "underwritten by"@en ;
+    skos:definition "Relates a policy to the insurer that accepts its risk."@en .
+
+:hasPremium a owl:ObjectProperty ;
+    rdfs:label "has premium"@en ;
+    skos:definition "Relates a policy to the premium payable to keep it in force."@en .
+
+:triggeredBy a owl:ObjectProperty ;
+    rdfs:label "triggered by"@en ;
+    skos:definition "Relates a claim to the loss event that gave rise to it."@en .
+
+:appliesExclusion a owl:ObjectProperty ;
+    rdfs:label "applies exclusion"@en .      # label only: no definition, scores 0 on Well-Defined
+
+#################################################################
+#    Datatype properties
+#################################################################
+
+:policyNumber a owl:DatatypeProperty ;
+    rdfs:label "policy number"@en ;
+    skos:definition "The insurer's unique identifier for a policy contract."@en ;
+    rdfs:range xsd:string .
+
+:sumInsured a owl:DatatypeProperty ;
+    rdfs:label "sum insured"@en ;
+    skos:definition "The maximum amount the insurer will pay under the policy."@en ;
+    rdfs:range xsd:decimal .
+
+#################################################################
+#    Annotation properties (locally declared - category A for Metric 1)
+#################################################################
+
+:regulatoryNote a owl:AnnotationProperty ;
+    rdfs:label "regulatory note"@en .
+
+#################################################################
+#    Class hierarchy
+#################################################################
+
+:Contract a owl:Class ;
+    rdfs:label "Contract"@en ;
+    skos:definition "A legally binding agreement between two or more parties that creates mutual obligations enforceable by law."@en .
+
+:Policy a owl:Class ;
+    rdfs:subClassOf :Contract ;
+    rdfs:label "Insurance Policy"@en ;
+    skos:prefLabel "Insurance Policy"@en ;
+    skos:definition "A contract under which an insurer agrees to indemnify a policyholder against specified losses in exchange for a premium."@en ;
+    :regulatoryNote "Subject to local insurance contract law."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty :hasPolicyholder ; owl:someValuesFrom :Policyholder ] ,
+    [ a owl:Restriction ;
+        owl:onProperty :coversRisk ; owl:someValuesFrom :Risk ] ,
+    [ a owl:Restriction ;
+        owl:onProperty :underwrittenBy ; owl:someValuesFrom :Insurer ] .
+
+:MotorPolicy a owl:Class ;
+    rdfs:subClassOf :Policy ;
+    rdfs:label "Motor Policy"@en ;
+    skos:definition "An insurance policy covering loss of or damage to a motor vehicle and liability arising from its use on a public road."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty :insuresAsset ; owl:someValuesFrom :Vehicle ] .
+
+:ComprehensiveMotorPolicy a owl:Class ;
+    rdfs:subClassOf :MotorPolicy ;
+    rdfs:label "Comprehensive Motor Policy"@en ;
+    skos:definition "A motor policy covering both third-party liability and damage to the insured vehicle, including fire and theft."@en .
+
+:ThirdPartyMotorPolicy a owl:Class ;
+    rdfs:subClassOf :MotorPolicy ;
+    rdfs:label "Third Party Motor Policy"@en ;
+    skos:definition "A motor policy covering only liability to third parties, excluding damage to the insured vehicle."@en .
+
+:PropertyPolicy a owl:Class ;
+    rdfs:subClassOf :Policy ;
+    rdfs:label "Property Policy"@en ;
+    skos:definition "An insurance policy covering loss of or damage to buildings and their contents."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty :insuresAsset ; owl:someValuesFrom :Building ] .
+
+:HomePolicy a owl:Class ;
+    rdfs:subClassOf :PropertyPolicy ;
+    rdfs:label "Home Policy"@en ;
+    skos:definition "A property policy covering a residential dwelling occupied by the policyholder."@en .
+
+:LandlordPolicy a owl:Class ;
+    rdfs:subClassOf :PropertyPolicy ;
+    rdfs:label "Landlord Policy"@en ;
+    skos:definition "A property policy covering a dwelling that is let to tenants rather than occupied by the owner."@en .
+
+:LifePolicy a owl:Class ;
+    rdfs:subClassOf :Policy ;
+    rdfs:label "Life Policy"@en ;
+    skos:definition "An insurance policy paying a benefit on the death of the life assured, or on survival to a stated date."@en .
+
+:TermLifePolicy a owl:Class ;
+    rdfs:subClassOf :LifePolicy ;
+    rdfs:label "Term Life Policy"@en ;
+    skos:definition "A life policy paying a benefit only if death occurs within a fixed term, with no surrender value."@en .
+
+:Party a owl:Class ;
+    rdfs:label "Party"@en ;
+    skos:definition "A legal person, natural or corporate, capable of entering into a contract."@en .
+
+:Policyholder a owl:Class ;
+    rdfs:subClassOf :Party ;
+    rdfs:label "Policyholder"@en ;
+    skos:definition "The party named on an insurance policy who owns the contract and is liable for the premium."@en .
+
+:Insurer a owl:Class ;
+    rdfs:subClassOf :Party ;
+    rdfs:label "Insurer"@en ;
+    skos:definition "The party that accepts the transferred risk and is liable to pay valid claims under the policy."@en .
+
+:Beneficiary a owl:Class ;
+    rdfs:subClassOf :Party ;
+    rdfs:label "Beneficiary"@en ;
+    skos:definition "The party entitled to receive the proceeds of a policy."@en .
+
+:Adjuster a owl:Class ;
+    rdfs:subClassOf :Party ;
+    rdfs:label "Claims Adjuster"@en ;
+    skos:definition "The party appointed to investigate a claim and determine the amount payable under the policy."@en .
+
+:Broker a owl:Class ;
+    rdfs:subClassOf :Party ;
+    rdfs:label "Broker"@en .                 # label only: no definition
+
+:Risk a owl:Class ;
+    rdfs:label "Risk"@en ;
+    skos:definition "A contingency whose occurrence would cause financial loss, and against which insurance may be purchased."@en .
+
+:Fire a owl:Class ; rdfs:subClassOf :Risk ;
+    rdfs:label "Fire"@en ;
+    skos:definition "The risk of loss caused by combustion that escapes its intended confines."@en .
+
+:Theft a owl:Class ; rdfs:subClassOf :Risk ;
+    rdfs:label "Theft"@en ;
+    skos:definition "The risk of loss caused by the dishonest appropriation of insured property."@en .
+
+:Flood a owl:Class ; rdfs:subClassOf :Risk ;
+    rdfs:label "Flood"@en ;
+    skos:definition "The risk of loss caused by the inundation of normally dry land by water."@en .
+
+:Collision a owl:Class ; rdfs:subClassOf :Risk ;
+    rdfs:label "Collision"@en ;
+    skos:definition "The risk of loss caused by a vehicle striking another object."@en .
+
+:Subsidence a owl:Class ; rdfs:subClassOf :Risk .   # undocumented: scores 0 on both metrics
+
+:InsuredAsset a owl:Class ;
+    rdfs:label "Insured Asset"@en ;
+    skos:definition "An item of property whose loss or damage is covered by a policy."@en .
+
+:Vehicle a owl:Class ; rdfs:subClassOf :InsuredAsset ;
+    rdfs:label "Vehicle"@en ;
+    skos:definition "A machine for transporting people or goods on a road."@en .
+
+:Building a owl:Class ; rdfs:subClassOf :InsuredAsset ;
+    rdfs:label "Building"@en ;
+    skos:definition "A permanent roofed structure insured against physical loss."@en .
+
+:Contents a owl:Class ; rdfs:subClassOf :InsuredAsset ;
+    rdfs:label "Contents"@en ;
+    skos:definition "Moveable property kept inside an insured building."@en .
+
+:Claim a owl:Class ;
+    rdfs:label "Claim"@en ;
+    skos:definition "A formal request by a policyholder for indemnity under a policy following an insured loss."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty :triggeredBy ; owl:someValuesFrom :LossEvent ] ,
+    [ a owl:Restriction ;
+        owl:onProperty :assessedBy ; owl:someValuesFrom :Adjuster ] .
+
+:LossEvent a owl:Class ;
+    rdfs:label "Loss Event"@en ;
+    skos:definition "An occurrence that causes insured loss or damage at a definite time and place."@en .
+
+:Premium a owl:Class ;
+    rdfs:label "Premium"@en ;
+    skos:definition "The consideration payable by the policyholder to put and keep an insurance policy in force."@en .
+
+:Exclusion a owl:Class ;
+    rdfs:label "Exclusion"@en ;
+    skos:definition "A term of a policy that removes a specified cause, loss or circumstance from cover."@en .
+
+:Deductible a owl:Class ;
+    rdfs:label "Deductible"@en ;
+    skos:definition "The first portion of a loss that the policyholder bears before the insurer becomes liable."@en .
+
+:Endorsement a owl:Class .                   # no annotations at all
+
+#################################################################
+#    Individuals
+#################################################################
+
+:policy-MOT-0001 a :ComprehensiveMotorPolicy ;
+    rdfs:label "Policy MOT-0001"@en ;
+    skos:definition "A comprehensive motor policy issued to Alice Example for a single private car, with a GBP 250 deductible."@en ;
+    :policyNumber "MOT-0001" ;
+    :sumInsured "18500.00"^^xsd:decimal ;
+    :hasPolicyholder :party-alice ;
+    :underwrittenBy :insurer-acme ;
+    :insuresAsset :vehicle-ab12cde ;
+    :coversRisk :risk-collision, :risk-theft, :risk-fire ;
+    :hasPremium :premium-MOT-0001 ;
+    :hasClaim :claim-0001 ;
+    :appliesExclusion :exclusion-wear .
+
+:policy-HOM-0002 a :HomePolicy ;
+    rdfs:label "Policy HOM-0002"@en ;
+    skos:definition "A home policy covering a semi-detached dwelling and its contents against fire, theft and flood."@en ;
+    :policyNumber "HOM-0002" ;
+    :hasPolicyholder :party-bob ;
+    :underwrittenBy :insurer-acme ;
+    :insuresAsset :building-12-elm, :contents-12-elm ;
+    :coversRisk :risk-fire, :risk-flood, :risk-theft ;
+    :hasPremium :premium-HOM-0002 .
+
+:party-alice a :Policyholder ;
+    rdfs:label "Alice Example"@en ;
+    skos:definition "A synthetic policyholder used in the worked example."@en .
+
+:party-bob a :Policyholder ;
+    rdfs:label "Bob Example"@en ;
+    skos:definition "A second synthetic policyholder used in the worked example."@en .
+
+:insurer-acme a :Insurer ;
+    rdfs:label "Acme Assurance"@en ;
+    skos:definition "A fictional insurer underwriting both motor and property policies in this example."@en .
+
+:adjuster-chen a :Adjuster ;
+    rdfs:label "C. Chen"@en ;
+    skos:definition "A synthetic claims adjuster assigned to the example motor claim."@en .
+
+:vehicle-ab12cde a :Vehicle ;
+    rdfs:label "Vehicle AB12 CDE"@en ;
+    skos:definition "A synthetic private car insured under policy MOT-0001."@en .
+
+:building-12-elm a :Building ;
+    rdfs:label "12 Elm Street"@en ;
+    skos:definition "A synthetic semi-detached dwelling insured under policy HOM-0002."@en .
+
+:contents-12-elm a :Contents ; rdfs:label "Contents of 12 Elm Street"@en .
+
+:risk-fire a :Fire ; rdfs:label "Fire risk"@en .
+:risk-theft a :Theft ; rdfs:label "Theft risk"@en .
+:risk-flood a :Flood ; rdfs:label "Flood risk"@en .
+:risk-collision a :Collision ; rdfs:label "Collision risk"@en .
+
+:premium-MOT-0001 a :Premium ;
+    rdfs:label "Premium for MOT-0001"@en ;
+    skos:definition "The annual premium payable under policy MOT-0001, collected monthly."@en .
+
+:premium-HOM-0002 a :Premium ; rdfs:label "Premium for HOM-0002"@en .
+
+:claim-0001 a :Claim ;
+    rdfs:label "Claim 0001"@en ;
+    skos:definition "A claim under policy MOT-0001 for damage caused by a collision at a road junction."@en ;
+    :triggeredBy :event-collision-0001 ;
+    :assessedBy :adjuster-chen .
+
+:event-collision-0001 a :LossEvent ;
+    rdfs:label "Collision on 2026-03-14"@en ;
+    skos:definition "A two-vehicle collision at a junction, reported the same day."@en .
+
+:exclusion-wear a :Exclusion ;
+    rdfs:label "Wear and tear exclusion"@en ;
+    skos:definition "Excludes gradual deterioration arising from normal use of the insured property."@en .

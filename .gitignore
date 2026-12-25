@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+docs/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+
+# Local agent configuration. settings.local.json is machine-specific and can
+# carry credentials, so it never belongs in the repository.
+.claude/
+
+# Benchmark and Ontobricks ontologies. Large third-party files with their own
+# licences; scripts/fetch_ontobricks.py re-downloads them and the run manifest
+# records each sha256, so the artifacts themselves are reproducible, not source.
+benchmarks/data/
+*.owl.gz
+.wiseowl_import_cache/
+
+# Generated run output and reports. Every file here is produced by
+# `wiseowl evaluate` or the scripts in scripts/; nothing here is hand-written
+# source. Regenerate rather than commit.
+runs/
+reports/

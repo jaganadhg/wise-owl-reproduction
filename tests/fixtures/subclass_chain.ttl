@@ -1,0 +1,14 @@
+@prefix : <http://example.org/onto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:L0 a owl:Class .
+:L1 a owl:Class ; rdfs:subClassOf :L0 .
+:L2 a owl:Class ; rdfs:subClassOf :L1 .
+:L3 a owl:Class ; rdfs:subClassOf :L2 .
+:L4 a owl:Class ; rdfs:subClassOf :L3 .
+:L5 a owl:Class ; rdfs:subClassOf :L4 .

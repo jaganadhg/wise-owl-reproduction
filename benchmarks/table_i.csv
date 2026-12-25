@@ -1,0 +1,9 @@
+# Table I of arXiv:2604.12025. Comparison targets only - never read by scoring code.
+# avg_published is as printed in the paper; avg_recomputed is mean(four metrics).
+ontology,name,describe,define,connection,hierarchy,avg_published,avg_recomputed
+po,Plant Ontology,9.97,6.07,7.39,10.00,8.36,8.3575
+go,Gene Ontology,10.00,6.29,7.45,10.00,8.43,8.4350
+sio,Semanticscience Integrated Ontology,10.00,5.72,2.21,10.00,6.98,6.9825
+foodon,Food Ontology,10.00,5.13,2.48,10.00,6.90,6.9025
+dc,Dublin Core,9.17,5.71,0.00,6.00,5.22,5.2200
+goodrelations,GoodRelations,9.29,6.09,3.87,8.00,6.81,6.8125

@@ -1,0 +1,14 @@
+@prefix : <http://example.org/onto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:relatesTo a owl:ObjectProperty .
+:Hub a owl:Class .
+:T1 a owl:Class . :T2 a owl:Class . :T3 a owl:Class . :T4 a owl:Class .
+:T5 a owl:Class . :T6 a owl:Class . :T7 a owl:Class . :T8 a owl:Class .
+:T9 a owl:Class . :T10 a owl:Class . :T11 a owl:Class .
+:Hub :relatesTo :T1, :T2, :T3, :T4, :T5, :T6, :T7, :T8, :T9, :T10, :T11 .

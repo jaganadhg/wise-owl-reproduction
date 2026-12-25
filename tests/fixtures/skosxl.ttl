@@ -1,0 +1,12 @@
+@prefix : <http://example.org/onto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:lbl1 a skosxl:Label ; skosxl:literalForm "Alpha, the first"@en .
+:Alpha a owl:Class ; skosxl:prefLabel :lbl1 .
+:lbl2 a skosxl:Label .
+:Beta  a owl:Class ; skosxl:altLabel :lbl2 .

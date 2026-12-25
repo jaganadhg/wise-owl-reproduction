@@ -1,0 +1,157 @@
+# Predicate registry.
+# `paper: true`  -> the IRI is explicitly named in the paper (category A).
+# `paper: false` -> reproduction assumption B-DESC-01 / B-DEF-02 (category B).
+version: 1
+
+namespaces:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  owl: http://www.w3.org/2002/07/owl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  skosxl: http://www.w3.org/2008/05/skos-xl#
+  dc: http://purl.org/dc/elements/1.1/
+  dcterms: http://purl.org/dc/terms/
+  obo: http://purl.obolibrary.org/obo/
+  oboInOwl: http://www.geneontology.org/formats/oboInOwl#
+  dcam: http://purl.org/dc/dcam/
+
+# --- Metric 1: Well-Described -------------------------------------------
+well_described:
+  - { iri: "rdfs:label",                paper: true,  kind: label }
+  - { iri: "rdfs:comment",              paper: true,  kind: definition }
+  - { iri: "skos:prefLabel",            paper: true,  kind: label }
+  - { iri: "skosxl:altLabel",           paper: true,  kind: xl_label }
+  - { iri: "skos:definition",           paper: true,  kind: definition }
+  - { iri: "skos:altLabel",             paper: false, kind: label }
+  - { iri: "skos:hiddenLabel",          paper: false, kind: label }
+  - { iri: "skos:note",                 paper: false, kind: note }
+  - { iri: "skos:scopeNote",            paper: false, kind: note }
+  - { iri: "skos:example",              paper: false, kind: note }
+  - { iri: "skosxl:prefLabel",          paper: false, kind: xl_label }
+  - { iri: "skosxl:hiddenLabel",        paper: false, kind: xl_label }
+  - { iri: "obo:IAO_0000115",           paper: false, kind: definition }  # IAO definition
+  - { iri: "obo:IAO_0000116",           paper: false, kind: note }        # editor note
+  - { iri: "obo:IAO_0000118",           paper: false, kind: label }       # alternative term
+  - { iri: "oboInOwl:hasDefinition",    paper: false, kind: definition }
+  - { iri: "oboInOwl:hasExactSynonym",  paper: false, kind: label }
+  - { iri: "oboInOwl:hasRelatedSynonym",paper: false, kind: label }
+  - { iri: "oboInOwl:hasBroadSynonym",  paper: false, kind: label }
+  - { iri: "oboInOwl:hasNarrowSynonym", paper: false, kind: label }
+  - { iri: "dc:title",                  paper: false, kind: label }
+  - { iri: "dc:description",            paper: false, kind: definition }
+  - { iri: "dcterms:title",             paper: false, kind: label }
+  - { iri: "dcterms:description",       paper: false, kind: definition }
+
+# Predicates declared owl:AnnotationProperty inside the ontology also qualify.
+# This is paper-specified (category A); see `include_declared_annotation_properties`.
+
+# --- Metric 2: Well-Defined ---------------------------------------------
+# SKOS-XL label resources are resolved through skosxl:literalForm.
+label_priority:
+  - { iri: "skos:prefLabel",  paper: true }
+  - { iri: "rdfs:label",      paper: true }
+  - { iri: "skosxl:prefLabel", paper: false }   # B-DEF-01
+  - { iri: "dcterms:title",   paper: false }
+  - { iri: "dc:title",        paper: false }
+
+definition_predicates:
+  - { iri: "skos:definition",      paper: true }
+  - { iri: "rdfs:comment",         paper: true }
+  - { iri: "obo:IAO_0000115",      paper: false }   # B-DEF-02
+  - { iri: "oboInOwl:hasDefinition", paper: false }
+  - { iri: "dcterms:description",  paper: false }
+  - { iri: "dc:description",       paper: false }
+  - { iri: "skos:scopeNote",       paper: false }
+
+# --- Metric 3: Connection ------------------------------------------------
+connection:
+  # B-CONN-01. The paper names rdf:type, rdfs:subClassOf and annotation
+  # properties; the rest are required for the formula to behave.
+  excluded:
+    paper_named:
+      - "rdf:type"
+      - "rdfs:subClassOf"
+    rdf_structural:
+      - "rdf:first"
+      - "rdf:rest"
+      - "rdf:nil"
+      - "rdf:subject"
+      - "rdf:predicate"
+      - "rdf:object"
+      - "rdf:value"
+    rdfs_structural:
+      - "rdfs:subPropertyOf"
+      - "rdfs:domain"
+      - "rdfs:range"
+      - "rdfs:isDefinedBy"
+      - "rdfs:seeAlso"
+      - "rdfs:member"
+    owl_structural:
+      - "owl:onProperty"
+      - "owl:someValuesFrom"
+      - "owl:allValuesFrom"
+      - "owl:hasValue"
+      - "owl:onClass"
+      - "owl:onDataRange"
+      - "owl:intersectionOf"
+      - "owl:unionOf"
+      - "owl:complementOf"
+      - "owl:oneOf"
+      - "owl:equivalentClass"
+      - "owl:equivalentProperty"
+      - "owl:disjointWith"
+      - "owl:disjointUnionOf"
+      - "owl:inverseOf"
+      - "owl:imports"
+      - "owl:versionIRI"
+      - "owl:priorVersion"
+      - "owl:backwardCompatibleWith"
+      - "owl:incompatibleWith"
+      - "owl:members"
+      - "owl:distinctMembers"
+      - "owl:propertyChainAxiom"
+      - "owl:annotatedSource"
+      - "owl:annotatedProperty"
+      - "owl:annotatedTarget"
+      - "owl:withRestrictions"
+      - "owl:deprecated"
+    # DCMI's spelling of domain/range. Excluded on the same principle as
+    # rdfs:domain / rdfs:range above, which the paper's structural-predicate
+    # rule already covers. Discovered via the Dublin Core discrepancy - see
+    # reports/reproduction_gap_analysis.md, finding D-1.
+    dcam_structural:
+      - "dcam:domainIncludes"
+      - "dcam:rangeIncludes"
+    skos_structural:
+      - "skos:inScheme"
+      - "skos:topConceptOf"
+      - "skos:hasTopConcept"
+      - "skosxl:literalForm"
+  # B-CONN-06: restriction predicates that yield a filler edge.
+  restriction_fillers:
+    - "owl:someValuesFrom"
+    - "owl:allValuesFrom"
+    - "owl:hasValue"
+    - "owl:onClass"
+    - "owl:onDataRange"
+
+# --- Metric 4: Hierarchical Breadth -------------------------------------
+hierarchy:
+  direct:
+    - "rdfs:subClassOf"
+  heuristic:
+    restriction_fillers:
+      - "owl:someValuesFrom"
+      - "owl:allValuesFrom"
+      - "owl:hasValue"
+    equivalent_class: true
+    intersection_of: true
+
+# Resources never admitted to the entity set (B-GEN-05).
+builtin_blocklist:
+  - "owl:Thing"
+  - "owl:Nothing"
+  - "rdfs:Resource"
+  - "rdfs:Literal"
+  - "rdfs:Class"
+  - "owl:Class"

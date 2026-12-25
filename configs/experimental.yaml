@@ -1,0 +1,85 @@
+# Experimental profile - category C. NEVER used for benchmark reproduction.
+# Differences from paper_faithful are listed at the bottom of this file.
+# WiseOWL reproduction - baseline profile.
+# Category A values are marked `# [A]`; everything else is a documented
+# reproduction assumption (see docs/reproduction_assumptions.md).
+profile: experimental
+predicates: predicates.yaml
+
+ingestion:
+  follow_imports: false          # B-GEN-03
+  allow_remote_imports: false    # network fetch; separate switch from follow_imports
+  reasoning: none                # B-GEN-02
+  strict: false                  # tolerate recoverable parse warnings
+
+entities:
+  include_skos_concepts: true    # [A]
+  include_subclassof_endpoints: true   # [A]
+  include_blank_nodes: false     # B-ENT-01
+  require_class_typed_individuals: true # B-ENT-02
+  include_deprecated: true       # B-GEN-04
+  exclude_builtins: true         # B-GEN-05
+
+well_described:
+  include_declared_annotation_properties: true  # [A]
+  require_non_empty_literal: true   # B-DESC-02
+  require_literal_object: true      # B-DESC-03
+  resolve_skosxl_literal_form: true # [A]
+
+well_defined:
+  relevance_weight: 0.4          # [A]
+  adequacy_weight: 0.6           # [A]
+  model: bert-base-uncased       # [A]
+  model_revision: null           # B-DEF-14
+  cross_encoder: null            # C - cross-encoder relevance, not the paper's
+  cross_encoder_onnx: null       # C - ONNX export path, CPU scoring
+  zero_shot_model: null          # C - zero-shot entailment relevance
+  zero_shot_hypothesis: null     # C - defaults to ZeroShotBackend.DEFAULT_HYPOTHESIS
+  pooling: mean                  # B-DEF-04  (mean | cls | pooler)
+  batch_size: 64                 # [A]
+  max_length: 128                # [A]
+  normalization:
+    kind: zscore_sigmoid         # B-DEF-05
+    epsilon: 1.0e-8
+    population: ontology         # B-DEF-06  (ontology | inference_batch)
+  adequacy:
+    target_length: 10            # B-DEF-08
+    completeness_weight: 0.5     # B-DEF-09
+    quality_weight: 0.5          # B-DEF-09
+    tokenizer: regex_word        # B-DEF-11
+    stopwords: en_v1             # B-DEF-12
+  definition_separator: " "      # B-DEF-03
+  label_fallback: local_name     # B-DEF-01  (local_name | none)
+  languages: ["en"]              # B-DEF-13
+
+connection:
+  coverage_weight: 0.7           # [A]
+  diversity_weight: 0.2          # [A]
+  richness_weight: 0.1           # [A]
+  diversity_target: 5            # [A]
+  richness_log_base: 11          # [A]
+  include_restrictions: true     # [A]
+  count_self_loops_twice: true   # B-CONN-02
+  count_external_targets: true   # B-CONN-04
+
+hierarchy:
+  target_depth: 5                # [A]
+  target_breadth: 3              # [A]
+  depth_unit: edges              # B-HIER-01
+  cycle_policy: scc_condensation # B-HIER-02
+  normalization: saturating      # B-HIER-05
+  rounding: half_up              # B-HIER-06
+  include_heuristic_edges: true  # [A]
+
+runtime:
+  device: auto
+  seed: 0
+  cache_embeddings: true
+
+# --- Category C extensions ------------------------------------------------
+experimental:
+  enabled: true
+  # Opt-in only; each flag changes the baseline and must be reported.
+  reasoning: none            # rdfs | owlrl
+  sentence_model: null       # e.g. sentence-transformers/all-MiniLM-L6-v2
+  adaptive_targets: false    # derive depth/breadth targets from a corpus

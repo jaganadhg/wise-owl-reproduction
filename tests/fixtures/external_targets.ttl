@@ -1,0 +1,13 @@
+@prefix ex:   <http://example.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:relatesTo a owl:ObjectProperty .
+
+# Two declared entities.
+ex:Alpha a owl:Class ; rdfs:label "Alpha" .
+ex:Beta  a owl:Class ; rdfs:label "Beta" .
+
+# A subject that is NOT in the entity set (an undeclared bare IRI) pointing at
+# both entities. With count_external_targets false these must not count.
+ex:NotAnEntity ex:relatesTo ex:Alpha , ex:Beta .

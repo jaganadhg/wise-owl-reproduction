@@ -1,0 +1,55 @@
+{
+  "embedder": "constant",
+  "device": "cpu",
+  "platform": "linux",
+  "rows": [
+    {
+      "classes": 10000,
+      "triples": 72007,
+      "entities": 11000,
+      "generate_s": 0.64,
+      "serialize_s": 1.376,
+      "ingestion_s": 1.902,
+      "extraction_s": 0.498,
+      "well_described_s": 0.122,
+      "well_defined_s": 1.168,
+      "connection_s": 0.405,
+      "hierarchical_breadth_s": 0.043,
+      "total_s": 4.138,
+      "triples_per_s": 17401,
+      "peak_rss_mb": 490
+    },
+    {
+      "classes": 50000,
+      "triples": 360007,
+      "entities": 55000,
+      "generate_s": 3.203,
+      "serialize_s": 7.398,
+      "ingestion_s": 9.93,
+      "extraction_s": 2.72,
+      "well_described_s": 0.548,
+      "well_defined_s": 6.157,
+      "connection_s": 2.058,
+      "hierarchical_breadth_s": 0.27,
+      "total_s": 21.684,
+      "triples_per_s": 16602,
+      "peak_rss_mb": 2369
+    },
+    {
+      "classes": 100000,
+      "triples": 720007,
+      "entities": 110000,
+      "generate_s": 6.319,
+      "serialize_s": 14.66,
+      "ingestion_s": 21.916,
+      "extraction_s": 5.303,
+      "well_described_s": 3.097,
+      "well_defined_s": 16.893,
+      "connection_s": 2.952,
+      "hierarchical_breadth_s": 0.659,
+      "total_s": 50.82,
+      "triples_per_s": 14168,
+      "peak_rss_mb": 4914
+    }
+  ]
+}
